@@ -51,13 +51,21 @@ def repeat_rate(d):
     c = d.customer_id.value_counts()
     return 100 * (c >= 2).mean()
 
+def card(col, label, value, color):
+    col.markdown(
+        f"""<div style="background:#1A1F3A; border-left:6px solid {color}; border-radius:12px;
+        padding:16px 20px; margin-bottom:12px;">
+        <div style="font-size:14px; color:#A5ACC9;">{label}</div>
+        <div style="font-size:30px; font-weight:700; color:#FFFFFF;">{value}</div></div>""",
+        unsafe_allow_html=True)
+
 k = st.columns(3) + st.columns(3)
-k[0].metric("Delivered orders", f"{len(f):,}", border=True)
-k[1].metric("GMV", f"₹{f.gmv.sum()/1e7:,.2f} Cr", border=True)
-k[2].metric("AOV", f"₹{f.gmv.mean():,.0f}", border=True)
-k[3].metric("Margin per order", f"₹{f.margin.mean():,.2f}", border=True)
-k[4].metric("Repeat rate", f"{repeat_rate(f):.1f}%", help="Customers with 2+ orders within the current filters", border=True)
-k[5].metric("On-time", f"{100*f.on_time.mean():.1f}%", help="Night orders are mostly promised 15 min, day orders 10 min", border=True)
+card(k[0], "📦 Delivered orders", f"{len(f):,}", "#8B7CF6")
+card(k[1], "💰 GMV", f"₹{f.gmv.sum()/1e7:,.2f} Cr", "#38BDF8")
+card(k[2], "🛒 Average order value", f"₹{f.gmv.mean():,.0f}", "#FBBF24")
+card(k[3], "📈 Margin per order", f"₹{f.margin.mean():,.2f}", "#34D399" if f.margin.mean() >= 0 else "#F87171")
+card(k[4], "🔁 Repeat rate", f"{repeat_rate(f):.1f}%", "#F472B6")
+card(k[5], "⏱️ On-time", f"{100*f.on_time.mean():.1f}%", "#2DD4BF")
 
 def summary(by):
     g = f.groupby(by, observed=True)
