@@ -1,0 +1,7 @@
+scenario,night_orders,cm_total,cm_per_order,cm_annualised
+As run (half free),29343,-631513,-21.52,-4116114
+"Charge Rs25 to all, 4 cities",27305,-368266,-13.49,-2400302
+"Free for all, 4 cities",31362,-892316,-28.45,-5815987
+"Charge Rs25, Bengaluru + Mumbai only",17678,63505,3.59,413913
+"Charge Rs25, Bengaluru + Mumbai, weeks 14-16 run rate",17945,88765,4.95,578554
+Close nights,0,0,0.0,0

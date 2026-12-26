@@ -1,0 +1,3 @@
+adopter,pre_day_per_week,post_day_per_week,post_all_per_week,users
+False,0.4249,0.4297,0.4297,33032
+True,0.4317,0.4299,0.8389,8968
